@@ -20,16 +20,15 @@ Heart Disease is a good follow-up, not the starter.
 - Cleaning decision to make on Day 2: drop `deck` (77% missing); fill Age
   (median, or median by passenger class) instead of dropping those rows
 
-## Day 2 cleaning (script ready, verified Dec 8, 2026 — run it Dec 9)
-`clean.py` is ready and was test-run here: 891 rows × 12 columns, **0 missing
-values left**. It saves `data/titanic_clean.csv` plus 3 charts
-(`age_distribution.png`, `survival_by_class.png`, `missing_before_after.png`).
-- Dropped `deck` (688/891 missing, 77%), `alive` (same info as the target —
-  keeping it would leak the answer), and `embark_town` (duplicates `embarked`).
+## Day 2 cleaning (verified Dec 8, 2026 — run it Dec 9)
+`clean.py` was test-run here: 891 rows × 8 columns, **0 missing
+values left**. It saves `titanic_clean.csv` plus 2 charts
+(`survival_by_class.png`, `age_distribution.png`).
+- Dropped `deck` (688/891 missing, 77%), plus `embark_town`, `alive`, `class`, `who`, `adult_male`, `alone` (duplicates of columns we keep).
 - Filled Age (177 missing) with the median age of that passenger's class:
   1st 37.0, 2nd 29.0, 3rd 24.0. Filled Embarked (2 missing) with S (Southampton).
-- After cleaning, survival by class is unchanged: 1st 63.0%, 2nd 47.3%, 3rd 24.2%;
-  median fare by class: 1st $60.29, 2nd $14.25, 3rd $8.05.
+- Columns kept: survived, pclass, sex, age, sibsp, parch, fare, embarked.
+- After cleaning, survival by class is unchanged: 1st 63.0%, 2nd 47.3%, 3rd 24.2%.
 
 ## Plan
 - [x] Day 1 (Dec 8): load + explore, charts for target balance
@@ -42,7 +41,7 @@ values left**. It saves `data/titanic_clean.csv` plus 3 charts
 ```bash
 pip install -r requirements.txt
 python explore.py        # prints the exploration + saves 2 charts
-python clean.py          # Day 2: saves data/titanic_clean.csv + 3 charts
+python clean.py          # Day 2: saves titanic_clean.csv + 2 charts
 # or open notebook.ipynb in Jupyter / VS Code
 ```
 
