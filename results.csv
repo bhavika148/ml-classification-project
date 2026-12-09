@@ -1,0 +1,4 @@
+model,accuracy,precision,recall,f1
+Logistic Regression,0.816,0.8,0.696,0.744
+Decision Tree,0.804,0.743,0.754,0.748
+SVM,0.81,0.843,0.623,0.717
